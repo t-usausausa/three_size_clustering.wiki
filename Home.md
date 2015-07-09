@@ -18,6 +18,8 @@ wikipediaに掲載されている2013春～2015春アニメ
 # 解析手順
 あとで書く。
 
+データを読み込み、外れ値などをみるためにプロットをしてみる。
+
     # データの読み込みを行ったのち、双葉杏のデータを削除
     test_data <- read.csv("test_data.csv",header=T)
     three_size_data <- test_data[-5,]
@@ -76,6 +78,34 @@ PC1とPC2についてどのようにクラスタリングされているか見�
 
 ![PC1とPC2におけるクラスタリングの結果](wiki/images/plot_pca_cluster.png)
 
+かなり綺麗に分かれている。
+
+各クラスタごとの身長、各スリーサイズの平均値を求め、それをレーダーチャートにしてみる。
+
+    three_size_data.means <- ddply(three_size_data,.(cluster),summarize,Avg_height=mean(height),Avg_bust=mean(bust),Avg_waist=mean(waist),Avg_hips=mean(hips))
+    
+    #レーダーチャート用の最大値、最小値を追加
+    radar.maxmin <- data.frame(
+      cluster=c('max','min'),
+      Avg_height=c(170,140),
+      Avg_bust=c(95,70),
+      Avg_waist=c(60,50),
+      Avg_hips=c(90,70)
+    )
+    
+    three_size_data.radarchart <- rbind(radar.maxmin,three_size_data.means[2:5])
+    radarchart(three_size_data.radarchart, axistype = 2,seg = 5, plty = 1:5, plwd = 4, pcol=rainbow(5))
+    legend("topright", legend = 1:5, col = rainbow(5), lty = 1:5)
+
+| cluster | Avg_height | Avg_bust | Avg_waist | Avg_hips |
+|--------:|-----------:|---------:|----------:|---------:|
+|       1 |   168.4300 | 94.90000 |  59.43333 | 89.83333 |
+|       2 |   159.8183 | 85.85000 |  58.48333 | 85.41667 |
+|       3 |   164.4881 | 82.85476 |  55.42857 | 83.09524 |
+|       4 |   153.4361 | 78.65574 |  55.80328 | 80.44262 |
+|       5 |   145.6458 | 70.95833 |  52.29167 | 72.91667 |
+
+![各クラスタごとの身長、各スリーサイズの平均](wiki/images/plot_clustering_avg.png)
 
 # 考察
 それなりに上手くクラスタリングできてしまった。
