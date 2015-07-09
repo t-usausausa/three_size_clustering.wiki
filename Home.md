@@ -17,14 +17,13 @@ wikipediaに掲載されている2013春～2015春アニメ
 
 # 解析手順
 あとで書く。
-`
-# データの読み込みを行ったのち、双葉杏のデータを削除
-test_data <- read.csv("test_data.csv",header=T)
-three_size_data <- test_data[-5,]
 
-# 身長、各スリーサイズの関係をプロット
-plot(three_size_data[5:8])
-`
+    # データの読み込みを行ったのち、双葉杏のデータを削除
+    test_data <- read.csv("test_data.csv",header=T)
+    three_size_data <- test_data[-5,]
+    
+    # 身長、各スリーサイズの関係をプロット
+    plot(three_size_data[5:8])
 
 # 考察
 それなりに上手くクラスタリングできてしまった。
