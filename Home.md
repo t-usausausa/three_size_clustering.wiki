@@ -25,6 +25,8 @@ wikipediaに掲載されている2013春～2015春アニメ
     # 身長、各スリーサイズの関係をプロット
     plot(three_size_data[5:8])
 
+![身長、各スリーサイズの散布図](wiki/images/plot_three_size_data.png)
+
 # 考察
 それなりに上手くクラスタリングできてしまった。
 
